@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy - CO DRIVER</title>
 <style>
+  :root {
+    color-scheme: light;
+  }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     max-width: 720px;
@@ -12,6 +15,7 @@
     padding: 32px 20px 80px;
     line-height: 1.6;
     color: #1a1a1a;
+    background: #ffffff;
   }
   h1 { font-size: 28px; margin-bottom: 4px; }
   .updated { color: #666; font-size: 14px; margin-bottom: 32px; }
@@ -39,49 +43,74 @@
   .delete-box li {
     margin-bottom: 6px;
   }
+  .note {
+    font-size: 14px;
+    color: #555;
+  }
 </style>
 </head>
 <body>
 
 <h1>Privacy Policy for CO DRIVER</h1>
-<p class="updated">Last updated: August 2026</p>
+<p class="updated">Last updated: December 2026</p>
 
 <p>
 CO DRIVER ("the app", "we", "our") helps you securely log and track your vehicle's
 maintenance history. This page explains what information the app collects, how it is
-used, and how it is protected.
+used, how it is protected, and how you can delete your account and data.
 </p>
 
 <h2>1. Information We Collect</h2>
-<p>When you use CO DRIVER, we collect the following information, provided directly by you:</p>
+<p>When you use CO DRIVER, we collect the following information:</p>
 <ul>
-  <li><strong>Phone number</strong> - used to create and sign in to your account via SMS verification.</li>
+  <li><strong>Account and authentication details</strong> - your email address (and password, if registering or signing in with email and password), or your Google account details (email address and optional Google display name and profile photo) when you choose Google Sign-In. Accounts created with earlier versions of the app may also carry a legacy phone number in the user profile until deleted.</li>
+  <li><strong>Email verification metadata</strong> - when you request a 6-digit email verification code for account registration or password recovery, our backend temporarily stores an HMAC-hashed email identifier, hashed verification code/session token, expiration timestamps, and daily request counts to verify email ownership and prevent abuse.</li>
+  <li><strong>Profile information</strong> - your display name and profile photo, if you choose to add or update them.</li>
   <li><strong>Vehicle information</strong> - make, model, year, registration number, and odometer readings you enter.</li>
-  <li><strong>Maintenance records</strong> - service type, dates, costs, and notes you enter for each vehicle.</li>
-  <li><strong>Photos</strong> - vehicle photos and maintenance receipt/bill photos you choose to add, taken with your camera or selected from your gallery.</li>
-  <li><strong>Profile information</strong> - your name and profile photo, if you choose to add them.</li>
+  <li><strong>Maintenance records</strong> - service type, service date, odometer reading at service, cost, and notes you enter for each vehicle.</li>
+  <li><strong>Photos</strong> - vehicle photos, maintenance receipt/bill photos, and profile photos you choose to add, taken with your camera or selected from your gallery.</li>
+  <li><strong>App preferences</strong> - your theme preference (Light or Dark mode), stored locally on your device.</li>
 </ul>
-<p>We do not collect location data, contacts, browsing history, or any information beyond what you directly enter into the app.</p>
+<p>
+We do not collect precise or approximate location data, contacts, browsing history,
+advertising identifiers, or third-party analytics/tracking profiles.
+</p>
 
 <h2>2. How We Use Your Information</h2>
 <ul>
-  <li>To create and secure your account.</li>
-  <li>To store and display your vehicles and maintenance history back to you.</li>
-  <li>To generate maintenance report documents (PDFs) that you choose to export or share.</li>
+  <li>To create, verify, and secure your account, including sending one-time 6-digit verification and password-recovery codes to your email address.</li>
+  <li>To sign you in using Email/Password or Google Sign-In and verify genuine app requests.</li>
+  <li>To store, sync, and display your profile, vehicles, and maintenance history back to you.</li>
+  <li>To generate maintenance report documents (PDFs) that you choose to export or share via your device's share sheet.</li>
 </ul>
 <p>We do not sell, rent, or share your personal information with third parties for advertising or marketing purposes.</p>
 
-<h2>3. Where Your Data Is Stored</h2>
+<h2>3. Where Your Data Is Stored and Processed</h2>
 <p>
-Your data is stored securely using Google Firebase (Authentication, Cloud Firestore, and Cloud Storage).
-Access to your data is restricted so that only you, as the signed-in account holder, can view or modify
-your own vehicles, maintenance records, and photos. No other user of the app can access your data.
+Your data is stored and processed using Google Firebase services:
+</p>
+<ul>
+  <li><strong>Firebase Authentication</strong> - manages your sign-in credentials (Email/Password and Google Sign-In).</li>
+  <li><strong>Cloud Firestore</strong> - stores your user profile, vehicles, maintenance records, and temporary email verification session records.</li>
+  <li><strong>Firebase Storage</strong> - stores your uploaded profile photo, vehicle photos, and maintenance receipt photos.</li>
+  <li><strong>Firebase Cloud Functions &amp; Gmail SMTP</strong> - handles email OTP registration and password recovery by sending 6-digit verification codes to the email address you provide.</li>
+  <li><strong>Firebase App Check</strong> - uses Google Play Integrity on Android release builds to confirm requests originate from the genuine CO DRIVER app and protect backend endpoints from abuse.</li>
+</ul>
+<p>
+Access to your profile, vehicles, maintenance records, and uploaded photos is restricted by Firebase
+security rules so that only you, as the signed-in account holder, can view or modify your own data.
+No other user of the app can access your data.
 </p>
 
 <h2>4. Data Retention</h2>
 <p>
-Your data is retained for as long as your account remains active. You may delete individual vehicles or
-maintenance records at any time within the app, without needing to delete your entire account.
+Your account, profile, vehicles, maintenance records, and photos are retained for as long as your account
+remains active. You may delete individual maintenance records or individual vehicles (which also deletes
+their associated maintenance records and uploaded vehicle and receipt photos) at any time within the app,
+without needing to delete your entire account.
+</p>
+<p>
+One-time email verification codes and verification session tickets expire automatically after 5 minutes.
 </p>
 
 <h2>5. Deleting Your Account and Data</h2>
@@ -89,28 +118,39 @@ maintenance records at any time within the app, without needing to delete your e
   <p>To permanently delete your CO DRIVER account and all associated data:</p>
   <ol>
     <li>Open the CO DRIVER app and sign in.</li>
-    <li>Tap the <strong>profile icon</strong> in the top right of the Home screen.</li>
+    <li>Tap the <strong>My profile</strong> icon in the top right of the <strong>My Vehicles</strong> screen.</li>
     <li>Scroll down to the <strong>"Danger Zone"</strong> section.</li>
     <li>Tap <strong>"Delete Account"</strong>.</li>
     <li>Type <strong>DELETE</strong> to confirm, then tap <strong>"Delete Forever"</strong>.</li>
   </ol>
+  <p class="note">
+    For your security, if you signed in a long time ago, the app may ask you to sign out, sign back in,
+    and retry deletion.
+  </p>
   <p>This immediately and permanently deletes:</p>
   <ul>
-    <li>Your account and its phone number association</li>
-    <li>All vehicles you added</li>
-    <li>All maintenance records for those vehicles</li>
-    <li>All uploaded photos (vehicle photos and maintenance receipts)</li>
-    <li>Your profile name and photo</li>
+    <li>Your Firebase Authentication account and sign-in link (email address, Google Sign-In link, and any legacy phone number)</li>
+    <li>Your profile document, display name, and profile photo</li>
+    <li>All vehicles you added and their vehicle photos</li>
+    <li>All maintenance records for those vehicles and their uploaded receipt photos</li>
   </ul>
-  <p>No data is retained after deletion, and no additional retention period applies - everything listed above is removed immediately and cannot be recovered.</p>
+  <p>
+    No personal account, vehicle, maintenance, or photo data is retained after deletion, and deleted data
+    cannot be recovered. If you cannot sign in to the app and still need help deleting your account and
+    data, please contact us using the email address below.
+  </p>
 </div>
 
 <h2>6. Permissions the App Requests</h2>
 <ul>
-  <li><strong>Camera</strong> - to let you take photos of your vehicle or maintenance receipts directly within the app.</li>
-  <li><strong>Photo library</strong> - to let you select existing photos to attach to a vehicle or maintenance record.</li>
+  <li><strong>Internet &amp; Network State</strong> - to authenticate your account, send verification emails, and sync your vehicles, maintenance records, and photos with Google Firebase.</li>
+  <li><strong>Camera</strong> - to let you take photos of your vehicle, maintenance receipts, or profile picture directly within the app.</li>
+  <li><strong>Photo library / gallery</strong> - to let you select existing photos to attach to a vehicle, maintenance record, or profile (on Android 9 and older, legacy storage access is declared only where required by the OS to handle photos).</li>
 </ul>
-<p>These permissions are only used when you actively choose to take or select a photo. The app does not access your camera or photos in the background.</p>
+<p>
+Camera and photo permissions are only used when you actively choose to take or select a photo. The app
+does not access your camera or photos in the background.
+</p>
 
 <h2>7. Children's Privacy</h2>
 <p>
@@ -126,7 +166,7 @@ revision date.
 <h2>9. Contact Us</h2>
 <div class="contact-box">
   <p>If you have any questions about this privacy policy, or need help deleting your account and data, contact us at:</p>
-  <p><strong>Email:</strong> rksuvindusranchigoda@gmail.com</p>
+  <p><strong>Email:</strong> <a href="mailto:rksuvindusranchigoda@gmail.com">rksuvindusranchigoda@gmail.com</a></p>
 </div>
 
 </body>
