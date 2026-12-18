@@ -66,10 +66,10 @@ used, how it is protected, and how you can delete your account and data.
   <li><strong>Account and authentication details</strong> - your email address (and password, if registering or signing in with email and password), or your Google account details (email address and optional Google display name and profile photo) when you choose Google Sign-In. Accounts created with earlier versions of the app may also carry a legacy phone number in the user profile until deleted.</li>
   <li><strong>Email verification metadata</strong> - when you request a 6-digit email verification code for account registration or password recovery, our backend temporarily stores an HMAC-hashed email identifier, hashed verification code/session token, expiration timestamps, and daily request counts to verify email ownership and prevent abuse.</li>
   <li><strong>Profile information</strong> - your display name and profile photo, if you choose to add or update them.</li>
-  <li><strong>Vehicle information</strong> - make, model, year, registration number, and odometer readings you enter.</li>
+  <li><strong>Vehicle information</strong> - make, model, year, registration number, odometer readings, and optional license and insurance expiry dates you enter.</li>
   <li><strong>Maintenance records</strong> - service type, service date, odometer reading at service, cost, and notes you enter for each vehicle.</li>
   <li><strong>Photos</strong> - vehicle photos, maintenance receipt/bill photos, and profile photos you choose to add, taken with your camera or selected from your gallery.</li>
-  <li><strong>App preferences</strong> - your theme preference (Light or Dark mode), stored locally on your device.</li>
+  <li><strong>App preferences &amp; local reminder state</strong> - your theme preference (Light or Dark mode) and a local record of sent deadline reminders, stored on your device.</li>
 </ul>
 <p>
 We do not collect precise or approximate location data, contacts, browsing history,
@@ -80,7 +80,8 @@ advertising identifiers, or third-party analytics/tracking profiles.
 <ul>
   <li>To create, verify, and secure your account, including sending one-time 6-digit verification and password-recovery codes to your email address.</li>
   <li>To sign you in using Email/Password or Google Sign-In and verify genuine app requests.</li>
-  <li>To store, sync, and display your profile, vehicles, and maintenance history back to you.</li>
+  <li>To store, sync, and display your profile, vehicles, document expiry dates, and maintenance history back to you.</li>
+  <li>To schedule local on-device reminder notifications 3 weeks before your vehicle license or insurance expiry dates.</li>
   <li>To generate maintenance report documents (PDFs) that you choose to export or share via your device's share sheet.</li>
 </ul>
 <p>We do not sell, rent, or share your personal information with third parties for advertising or marketing purposes.</p>
@@ -144,6 +145,7 @@ One-time email verification codes and verification session tickets expire automa
 <h2>6. Permissions the App Requests</h2>
 <ul>
   <li><strong>Internet &amp; Network State</strong> - to authenticate your account, send verification emails, and sync your vehicles, maintenance records, and photos with Google Firebase.</li>
+  <li><strong>Notifications &amp; Boot Receiver</strong> - to display local renewal reminders 3 weeks before your vehicle license or insurance expiry dates and restore scheduled reminders after a device restart.</li>
   <li><strong>Camera</strong> - to let you take photos of your vehicle, maintenance receipts, or profile picture directly within the app.</li>
   <li><strong>Photo library / gallery</strong> - to let you select existing photos to attach to a vehicle, maintenance record, or profile (on Android 9 and older, legacy storage access is declared only where required by the OS to handle photos).</li>
 </ul>
